@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===================== SEO META ===================== -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumio — The AI-native design platform that thinks in light. Create breathtaking interfaces, brand systems, and visual assets at the speed of thought." />
+  <meta name="keywords" content="AI design tool, UI design, brand design, Lumio, design platform, artificial intelligence" />
+  <meta name="author" content="Lumio Inc." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Lumio — Design at the Speed of Thought" />
+  <meta property="og:description" content="The AI-native design platform that thinks in light. Create breathtaking interfaces and brand systems instantly." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lumio.design" />
+  <meta property="og:image" content="https://lumio.design/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lumio — Design at the Speed of Thought" />
+  <meta name="twitter:description" content="The AI-native design platform that thinks in light." />
+  <title>Lumio — Design at the Speed of Thought</title>
+
+  <!-- ===================== FONTS ===================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ===================== BOOTSTRAP ===================== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- ===================== CUSTOM CSS ===================== -->
+  <style>
+    /* ── CSS VARIABLES ─────────────────────────────────── */
+    :root {
+      --bg:         #070709;
+      --bg-2:       #0d0d12;
+      --bg-3:       #111118;
+      --surface:    #16161e;
+      --border:     rgba(255,255,255,0.07);
+      --border-hl:  rgba(255,255,255,0.15);
+      --text-1:     #f0efe8;
+      --text-2:     #a09e96;
+      --text-3:     #5c5a55;
+      --accent:     #c8f060;
+      --accent-dim: rgba(200,240,96,0.12);
+      --gold:       #e8d68a;
+      --glow-a:     rgba(200,240,96,0.18);
+      --glow-b:     rgba(120,80,220,0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Instrument Sans', sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --r-sm: 6px;
+      --r-md: 12px;
+      --r-lg: 20px;
+      --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ── RESET & BASE ───────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: #000; }
+
+    /* ── NOISE OVERLAY ──────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.55;
+    }
+
+    /* ── TYPOGRAPHY ─────────────────────────────────────── */
+    h1, h2, h3, h4, h5 { font-family: var(--font-display); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(3.2rem, 8vw, 8.5rem); }
+    h2 { font-size: clamp(2.4rem, 5vw, 5rem); }
+    h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+    h4 { font-size: clamp(1.2rem, 2vw, 1.6rem); }
+    .mono { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .accent-text { color: var(--accent); }
+    .gold-text { color: var(--gold); }
+    .muted { color: var(--text-2); }
+
+    /* ── UTILITY ────────────────────────────────────────── */
+    .divider { width: 100%; height: 1px; background: var(--border); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-dim); border: 1px solid rgba(200,240,96,0.22);
+      color: var(--accent); border-radius: 40px;
+      padding: 4px 14px; font-family: var(--font-mono);
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .tag-ghost {
+      background: transparent; border-color: var(--border-hl);
+      color: var(--text-2);
+    }
+
+    /* ── BUTTONS ────────────────────────────────────────── */
+    .btn-lumio {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #000;
+      border: none; border-radius: var(--r-sm);
+      padding: 14px 28px; font-family: var(--font-body);
+      font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .btn-lumio::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(255,255,255,0); transition: var(--transition);
+    }
+    .btn-lumio:hover { background: #d4f475; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,240,96,0.25); }
+    .btn-lumio:active { transform: translateY(0); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--text-1);
+      border: 1px solid var(--border-hl); border-radius: var(--r-sm);
+      padding: 13px 28px; font-family: var(--font-body);
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .btn-ghost:hover { border-color: var(--text-2); color: var(--text-1); background: rgba(255,255,255,0.04); }
+
+    /* ── NAVBAR ─────────────────────────────────────────── */
+    .lumio-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 20px 0;
+      transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.4s ease;
+    }
+    .lumio-nav.scrolled {
+      background: rgba(7,7,9,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem; font-weight: 400;
+      color: var(--text-1); text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo .logo-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: var(--text-2); text-decoration: none;
+      font-size: 0.88rem; font-weight: 500;
+      transition: color 0.2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 1px; background: var(--accent);
+      transform: scaleX(0); transition: transform 0.3s ease; transform-origin: left;
+    }
+    .nav-links a:hover { color: var(--text-1); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* Mobile nav toggle */
+    .nav-toggler {
+      background: none; border: 1px solid var(--border-hl);
+      border-radius: var(--r-sm); color: var(--text-1);
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+    }
+    .nav-toggler:hover { border-color: var(--accent); color: var(--accent); }
+
+    .mobile-menu {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(7,7,9,0.97); backdrop-filter: blur(30px);
+      z-index: 999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 40px;
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      font-family: var(--font-display); font-size: 3rem; font-weight: 300;
+      color: var(--text-1); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-close {
+      position: absolute; top: 24px; right: 24px;
+      background: none; border: 1px solid var(--border-hl);
+      border-radius: var(--r-sm); color: var(--text-1);
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.2rem; transition: var(--transition);
+    }
+    .mobile-close:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 140px 0 80px;
+    }
+    .hero-glow-a {
+      position: absolute; top: -200px; left: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-a) 0%, transparent 70%);
+      pointer-events: none; animation: drift-a 12s ease-in-out infinite;
+    }
+    .hero-glow-b {
+      position: absolute; bottom: -300px; right: -100px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-b) 0%, transparent 70%);
+      pointer-events: none; animation: drift-b 15s ease-in-out infinite;
+    }
+    @keyframes drift-a {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, 40px) scale(1.1); }
+    }
+    @keyframes drift-b {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-40px, -60px) scale(1.05); }
+    }
+
+    .hero-badge { margin-bottom: 32px; }
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 20px;
+    }
+    .hero-title { margin-bottom: 28px; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-2); line-height: 1.7;
+      max-width: 560px; margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 64px; }
+    .hero-social-proof {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap;
+    }
+    .avatar-stack { display: flex; }
+    .avatar-stack img, .avatar-placeholder {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -10px; object-fit: cover;
+    }
+    .avatar-placeholder {
+      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: var(--text-2); font-family: var(--font-mono);
+    }
+    .avatar-stack .avatar-placeholder:first-child, .avatar-stack img:first-child { margin-left: 0; }
+    .social-text { font-size: 0.82rem; color: var(--text-2); }
+    .social-text strong { color: var(--text-1); }
+    .star-row { color: var(--gold); font-size: 0.75rem; }
+
+    /* Hero canvas/visual */
+    .hero-visual {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-canvas {
+      width: 100%; max-width: 560px;
+      aspect-ratio: 4/3;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      position: relative; overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
+    }
+    .canvas-toolbar {
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 44px; background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 16px; gap: 8px;
+    }
+    .toolbar-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .canvas-body { position: absolute; inset: 44px 0 0; padding: 24px; }
+    .canvas-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 100%;
+    }
+    .canvas-block {
+      border-radius: var(--r-md); overflow: hidden;
+      position: relative; animation: blockIn 0.6s ease both;
+    }
+    .canvas-block:nth-child(1) { animation-delay: 0.1s; }
+    .canvas-block:nth-child(2) { animation-delay: 0.2s; }
+    .canvas-block:nth-child(3) { animation-delay: 0.3s; grid-column: 1/-1; }
+    @keyframes blockIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    .cb-gradient-a { background: linear-gradient(135deg, #1a1a2e, #4a1a6e, #1a3a5e); }
+    .cb-gradient-b { background: linear-gradient(135deg, #1e2a1e, #2d4a2d, #1a3a2e); }
+    .cb-gradient-c {
+      background: linear-gradient(90deg, #1a1a20, #252530);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; flex: none; height: 80px;
+    }
+    .cb-label {
+      font-family: var(--font-display); font-size: 1.1rem;
+      color: var(--text-1); font-weight: 300;
+    }
+    .cb-tag-row { display: flex; gap: 6px; }
+    .cb-chip {
+      background: var(--accent-dim); border: 1px solid rgba(200,240,96,0.2);
+      color: var(--accent); border-radius: 20px;
+      padding: 2px 10px; font-size: 0.68rem; font-family: var(--font-mono);
+    }
+    /* Floating AI prompt badge */
+    .canvas-ai-badge {
+      position: absolute; bottom: 16px; left: 16px; right: 16px;
+      background: rgba(13,13,18,0.92); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hl); border-radius: var(--r-md);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px;
+      animation: slideUp 0.7s ease 0.5s both;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    .ai-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #80d040);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: #000; font-size: 0.9rem;
+    }
+    .ai-prompt {
+      flex: 1;
+      font-family: var(--font-mono); font-size: 0.72rem;
+      color: var(--text-2); line-height: 1.4;
+    }
+    .ai-prompt span { color: var(--accent); }
+    .cursor-blink {
+      display: inline-block; width: 2px; height: 0.85em;
+      background: var(--accent); vertical-align: text-bottom;
+      animation: blink 1.1s step-end infinite;
+      margin-left: 1px;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Floating metrics */
+    .metric-badge {
+      position: absolute; background: var(--bg-2);
+      border: 1px solid var(--border-hl); border-radius: var(--r-md);
+      padding: 12px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      animation: floatIn 0.7s ease both;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: none; }
+    }
+    .mb-top-right {
+      top: -20px; right: -30px;
+      animation-delay: 0.8s;
+    }
+    .mb-bottom-left {
+      bottom: -10px; left: -30px;
+      animation-delay: 1s;
+    }
+    .metric-num {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 300; color: var(--text-1);
+    }
+    .metric-label {
+      font-family: var(--font-mono); font-size: 0.65rem;
+      color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .metric-trend { color: var(--accent); font-size: 0.75rem; font-family: var(--font-mono); }
+
+    /* ── LOGOS STRIP ────────────────────────────────────── */
+    .logos-section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
+    }
+    .logos-label {
+      font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-3); text-align: center; margin-bottom: 32px;
+    }
+    .logos-track {
+      display: flex; gap: 56px; align-items: center;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .logo-item {
+      font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 400; color: var(--text-3);
+      letter-spacing: -0.02em; transition: color 0.3s;
+      white-space: nowrap;
+    }
+    .logo-item:hover { color: var(--text-2); }
+
+    /* ── FEATURES ───────────────────────────────────────── */
+    .features-section { padding: 120px 0; background: var(--bg); }
+    .section-header { margin-bottom: 80px; }
+    .section-eyebrow { margin-bottom: 20px; }
+    .section-title { margin-bottom: 20px; }
+    .section-sub { color: var(--text-2); font-size: 1.05rem; max-width: 520px; line-height: 1.7; }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 36px;
+      height: 100%;
+      position: relative; overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition);
+      cursor: default;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at top left, var(--accent-dim), transparent 60%);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .feature-card:hover { border-color: var(--border-hl); transform: translateY(-4px); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: var(--r-md);
+      background: var(--accent-dim); border: 1px solid rgba(200,240,96,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .feature-card h4 { margin-bottom: 12px; font-weight: 400; }
+    .feature-card p { color: var(--text-2); font-size: 0.92rem; line-height: 1.7; }
+
+    .feature-card-hero {
+      background: linear-gradient(135deg, #0f1a0f, #0d1a1e);
+      border-color: rgba(200,240,96,0.15);
+    }
+    .feature-card-hero:hover { border-color: rgba(200,240,96,0.35); }
+    .feature-number {
+      position: absolute; top: 24px; right: 24px;
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--text-3); letter-spacing: 0.08em;
+    }
+
+    /* ── HOW IT WORKS ───────────────────────────────────── */
+    .how-section {
+      padding: 120px 0;
+      background: var(--bg-2);
+      position: relative; overflow: hidden;
+    }
+    .how-section::before {
+      content: '';
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    }
+    .step-item { padding: 40px 0; position: relative; }
+    .step-item:not(:last-child) { border-bottom: 1px solid var(--border); }
+    .step-num {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      letter-spacing: 0.14em; color: var(--text-3);
+      margin-bottom: 16px; text-transform: uppercase;
+    }
+    .step-item h3 { margin-bottom: 12px; }
+    .step-item p { color: var(--text-2); font-size: 0.95rem; line-height: 1.7; max-width: 440px; }
+    .step-visual {
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 24px; height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .step-vis-inner {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--text-3); text-align: center; line-height: 1.8;
+    }
+    .step-vis-inner .hi { color: var(--accent); }
+
+    /* ── PRICING ────────────────────────────────────────── */
+    .pricing-section { padding: 120px 0; background: var(--bg); }
+    .pricing-toggle {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin-bottom: 64px;
+    }
+    .toggle-label { font-size: 0.88rem; color: var(--text-2); font-family: var(--font-body); }
+    .toggle-switch {
+      width: 48px; height: 26px; border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--border-hl);
+      position: relative; cursor: pointer; transition: background 0.3s;
+    }
+    .toggle-switch.active { background: var(--accent-dim); border-color: rgba(200,240,96,0.3); }
+    .toggle-knob {
+      position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--text-2); transition: transform 0.3s, background 0.3s;
+    }
+    .toggle-switch.active .toggle-knob { transform: translateX(22px); background: var(--accent); }
+    .save-badge {
+      background: var(--accent-dim); border: 1px solid rgba(200,240,96,0.2);
+      color: var(--accent); border-radius: 20px;
+      padding: 2px 10px; font-size: 0.7rem; font-family: var(--font-mono);
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 40px;
+      height: 100%; position: relative;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .pricing-card:hover { border-color: var(--border-hl); transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: rgba(200,240,96,0.3);
+      background: linear-gradient(160deg, #111a0f, #0d1218);
+    }
+    .pricing-card.featured:hover { border-color: rgba(200,240,96,0.55); }
+    .popular-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #000;
+      border-radius: 20px; padding: 3px 16px;
+      font-family: var(--font-mono); font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
+      white-space: nowrap;
+    }
+    .plan-name {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 20px;
+    }
+    .plan-price {
+      font-family: var(--font-display); font-size: 3.5rem; font-weight: 300;
+      color: var(--text-1); line-height: 1; margin-bottom: 6px;
+    }
+    .plan-price sup { font-size: 1.4rem; vertical-align: super; }
+    .plan-period { font-size: 0.82rem; color: var(--text-3); margin-bottom: 32px; font-family: var(--font-mono); }
+    .plan-desc { font-size: 0.9rem; color: var(--text-2); margin-bottom: 32px; line-height: 1.6; }
+    .plan-features { list-style: none; margin-bottom: 36px; }
+    .plan-features li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.88rem; color: var(--text-2);
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .plan-features li i { color: var(--accent); margin-top: 3px; flex-shrink: 0; }
+    .plan-features li.dim i { color: var(--text-3); }
+    .plan-features li.dim { opacity: 0.5; text-decoration: line-through; }
+    .btn-plan {
+      display: block; width: 100%; text-align: center;
+      padding: 14px; border-radius: var(--r-sm);
+      font-family: var(--font-body); font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: var(--transition); cursor: pointer; border: none;
+    }
+    .btn-plan-ghost {
+      background: transparent; color: var(--text-1);
+      border: 1px solid var(--border-hl);
+    }
+    .btn-plan-ghost:hover { background: rgba(255,255,255,0.04); border-color: var(--text-2); }
+    .btn-plan-accent {
+      background: var(--accent); color: #000;
+    }
+    .btn-plan-accent:hover { background: #d4f475; box-shadow: 0 8px 30px rgba(200,240,96,0.25); }
+
+    /* ── TESTIMONIALS ───────────────────────────────────── */
+    .testimonials-section {
+      padding: 120px 0;
+      background: var(--bg-2);
+      position: relative; overflow: hidden;
+    }
+    .testimonials-section::after {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--glow-b), transparent 70%);
+      pointer-events: none;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: 36px; height: 100%;
+      transition: border-color var(--transition);
+    }
+    .testimonial-card:hover { border-color: var(--border-hl); }
+    .testimonial-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 20px; letter-spacing: 2px; }
+    .testimonial-text {
+      font-family: var(--font-display); font-size: 1.15rem; font-weight: 300;
+      font-style: italic; color: var(--text-1); line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--bg-2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1.1rem; color: var(--text-2);
+      flex-shrink: 0;
+    }
+    .author-name { font-size: 0.88rem; font-weight: 600; color: var(--text-1); }
+    .author-role { font-size: 0.78rem; color: var(--text-3); font-family: var(--font-mono); }
+
+    /* ── CTA SECTION ────────────────────────────────────── */
+    .cta-section {
+      padding: 140px 0;
+      background: var(--bg);
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 800px; height: 500px;
+      background: radial-gradient(ellipse, var(--glow-a) 0%, var(--glow-b) 40%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; text-align: center; }
+    .cta-inner h2 { margin-bottom: 24px; }
+    .cta-inner p { font-size: 1.1rem; color: var(--text-2); margin-bottom: 48px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cta-input-row {
+      display: flex; max-width: 480px; margin: 0 auto 32px;
+      background: var(--surface); border: 1px solid var(--border-hl);
+      border-radius: var(--r-md); overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .cta-input-row:focus-within { border-color: var(--accent); }
+    .cta-input {
+      flex: 1; background: none; border: none; outline: none;
+      color: var(--text-1); font-family: var(--font-body); font-size: 0.9rem;
+      padding: 14px 20px;
+    }
+    .cta-input::placeholder { color: var(--text-3); }
+    .cta-input-row .btn-lumio { border-radius: 0; }
+    .cta-terms { font-size: 0.78rem; color: var(--text-3); font-family: var(--font-mono); }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      padding: 64px 0 40px;
+    }
+    .footer-brand {
+      font-family: var(--font-display); font-size: 1.5rem;
+      font-weight: 300; color: var(--text-1);
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 16px;
+    }
+    .footer-tagline { font-size: 0.85rem; color: var(--text-3); line-height: 1.6; max-width: 240px; margin-bottom: 28px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: var(--r-sm);
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-3); text-decoration: none; font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col-title {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      font-size: 0.88rem; color: var(--text-2);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text-1); }
+    .footer-bottom {
+      margin-top: 56px; padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--text-3); font-family: var(--font-mono); }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 991.98px) {
+      .hero { padding: 120px 0 60px; }
+      .hero-visual { margin-top: 60px; }
+      .mb-top-right { top: -10px; right: -10px; }
+      .mb-bottom-left { bottom: -10px; left: -10px; }
+    }
+    @media (max-width: 767.98px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: clamp(2.8rem, 10vw, 4rem); }
+      .metric-badge { display: none; }
+      .hero-social-proof { flex-direction: column; align-items: flex-start; }
+      .step-item .row > * { width: 100%; }
+      .cta-input-row { flex-direction: column; border-radius: var(--r-md); }
+      .cta-input-row .btn-lumio { border-radius: 0 0 var(--r-md) var(--r-md); width: 100%; justify-content: center; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (min-width: 1400px) {
+      h1 { font-size: 9.5rem; }
+      .hero-canvas { max-width: 640px; }
+    }
+    /* Ultrawide */
+    @media (min-width: 1920px) {
+      .container { max-width: 1600px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ====================================================
+       NAVBAR
+  ===================================================== -->
+  <nav class="lumio-nav" aria-label="Main navigation">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="#" class="nav-logo" aria-label="Lumio home">
+          <span class="logo-dot" aria-hidden="true"></span>
+          Lumio
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="nav-links d-none d-lg-flex" role="list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Stories</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" class="btn-ghost d-none d-lg-inline-flex">Sign in</a>
+          <a href="#cta" class="btn-lumio">Start free <i class="bi bi-arrow-right"></i></a>
+          <button class="nav-toggler d-lg-none" aria-label="Open menu" onclick="openMobileMenu()">
+            <i class="bi bi-list" style="font-size:1.2rem;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button class="mobile-close" onclick="closeMobileMenu()" aria-label="Close menu">
+      <i class="bi bi-x"></i>
+    </button>
+    <a href="#features" onclick="closeMobileMenu()">Features</a>
+    <a href="#how" onclick="closeMobileMenu()">How it works</a>
+    <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+    <a href="#testimonials" onclick="closeMobileMenu()">Stories</a>
+    <a href="#cta" onclick="closeMobileMenu()" class="accent-text">Start free →</a>
+  </div>
+
+  <!-- ====================================================
+       HERO
+  ===================================================== -->
+  <main>
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow-b" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Left copy -->
+        <div class="col-lg-6">
+          <div class="hero-badge">
+            <span class="tag"><i class="bi bi-stars"></i> AI-Native Design Platform</span>
+          </div>
+          <p class="hero-eyebrow">Introducing Lumio 2.0</p>
+          <h1 class="hero-title">
+            Design at the speed<br>of <em>thought</em>
+          </h1>
+          <p class="hero-subtitle">
+            Lumio is the AI-powered design platform built for teams who refuse to compromise between speed and craft. Describe it. See it. Ship it.
+          </p>
+          <div class="hero-actions">
+            <a href="#cta" class="btn-lumio">
+              Start for free <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#how" class="btn-ghost">
+              <i class="bi bi-play-circle"></i> Watch demo
+            </a>
+          </div>
+          <div class="hero-social-proof">
+            <div class="avatar-stack" aria-label="Users of Lumio">
+              <div class="avatar-placeholder">JK</div>
+              <div class="avatar-placeholder">AM</div>
+              <div class="avatar-placeholder">SR</div>
+              <div class="avatar-placeholder">+k</div>
+            </div>
+            <div>
+              <div class="star-row" aria-label="5 star rating">★★★★★</div>
+              <p class="social-text"><strong>12,000+</strong> designers shipping faster</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right visual -->
+        <div class="col-lg-6">
+          <div class="hero-visual">
+
+            <!-- Metric badge top right -->
+            <div class="metric-badge mb-top-right" role="presentation" aria-hidden="true">
+              <div class="metric-num accent-text">4.2×</div>
+              <div class="metric-label">faster output</div>
+              <div class="metric-trend">↑ vs Figma</div>
+            </div>
+
+            <!-- Main canvas -->
+            <div class="hero-canvas" role="img" aria-label="Lumio design canvas interface preview">
+              <div class="canvas-toolbar">
+                <span class="toolbar-dot" style="background:#ff5f57" aria-hidden="true"></span>
+                <span class="toolbar-dot" style="background:#ffbd2e" aria-hidden="true"></span>
+                <span class="toolbar-dot" style="background:#28c840" aria-hidden="true"></span>
+                <span style="flex:1"></span>
+                <span class="mono" style="color:var(--text-3);font-size:0.65rem;">lumio.design — Brand Kit</span>
+                <span style="flex:1"></span>
+              </div>
+              <div class="canvas-body">
+                <div class="canvas-grid">
+                  <div class="canvas-block cb-gradient-a"></div>
+                  <div class="canvas-block cb-gradient-b"></div>
+                  <div class="canvas-block cb-gradient-c">
+                    <div class="cb-label">Moonshard™ — Brand Identity</div>
+                    <div class="cb-tag-row">
+                      <span class="cb-chip">Light</span>
+                      <span class="cb-chip">Motion</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="canvas-ai-badge" aria-label="AI prompt interface">
+                  <div class="ai-icon" aria-hidden="true"><i class="bi bi-stars"></i></div>
+                  <div class="ai-prompt">
+                    &gt; <span>Generate a luxury brand kit</span> for a space tourism company using <span>aurora gradients</span> and editorial typography<span class="cursor-blink" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metric badge bottom left -->
+            <div class="metric-badge mb-bottom-left" role="presentation" aria-hidden="true">
+              <div class="metric-num">98<span style="font-size:1.2rem;">%</span></div>
+              <div class="metric-label">satisfaction</div>
+              <div class="metric-trend accent-text">↑ 12 pts</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       LOGOS
+  ===================================================== -->
+  <section class="logos-section" aria-label="Trusted by companies">
+    <div class="container">
+      <p class="logos-label">Trusted by design teams at</p>
+      <div class="logos-track" role="list">
+        <span class="logo-item" role="listitem">Meridian</span>
+        <span class="logo-item" role="listitem">Arcvex</span>
+        <span class="logo-item" role="listitem">Solarform</span>
+        <span class="logo-item" role="listitem">Novalab</span>
+        <span class="logo-item" role="listitem">Quillworks</span>
+        <span class="logo-item" role="listitem">Driftco</span>
+        <span class="logo-item" role="listitem">Skypath</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       FEATURES
+  ===================================================== -->
+  <section class="features-section" id="features" aria-labelledby="features-heading">
+    <div class="container">
+
+      <div class="row align-items-end section-header">
+        <div class="col-lg-6">
+          <div class="section-eyebrow">
+            <span class="tag tag-ghost">Platform capabilities</span>
+          </div>
+          <h2 class="section-title reveal" id="features-heading">
+            Everything a design<br>team <em>actually</em> needs
+          </h2>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+          <p class="section-sub reveal reveal-delay-1">From rapid ideation to production-ready assets — Lumio handles the entire creative workflow with intelligence built into every layer.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card feature-card-hero reveal" aria-labelledby="feature-1-title">
+            <span class="feature-number mono">01</span>
+            <div class="feature-icon" aria-hidden="true"><i class="bi bi-cpu"></i></div>
+            <h4 id="feature-1-title">AI Layout Intelligence</h4>
+            <p>Describe a layout in plain language and watch Lumio generate pixel-perfect, responsive compositions with proper grid alignment, visual hierarchy, and spacing ratios.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card reveal reveal-delay-1" aria-labelledby="feature-2-title">
+            <span class="feature-number mono">02</span>
+            <div class="feature-icon" aria-hidden="true"><i class="bi bi-palette2"></i></div>
+            <h4 id="feature-2-title">Brand System Generator</h4>
+            <p>One prompt. A complete brand kit — color palettes, typography pairings, component libraries, and usage guidelines, all exportable to your favourite tools.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card reveal reveal-delay-2" aria-labelledby="feature-3-title">
+            <span class="feature-number mono">03</span>
+            <div class="feature-icon" aria-hidden="true"><i class="bi bi-layers"></i></div>
+            <h4 id="feature-3-title">Multi-format Export</h4>
+            <p>Export to Figma, SVG, React components, or raw CSS in one click. Lumio structures your assets for real developer handoff, not just screenshots.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card reveal" aria-labelledby="feature-4-title">
+            <span class="feature-number mono">04</span>
+            <div class="feature-icon" aria-hidden="true"><i class="bi bi-people"></i></div>
+            <h4 id="feature-4-title">Real-time Collaboration</h4>
+            <p>Multiplayer editing with live presence indicators, inline comments, and version branching. Design decisions made fast, together.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card reveal reveal-delay-1" aria-labelledby="feature-5-title">
+            <span class="feature-number mono">05</span>
+            <div class="feature-icon" aria-hidden="true"><i class="bi bi-database"></i></div>
+            <h4 id="feature-5-title">CMS-ready Components</h4>
+            <p>Lumio generates components with clean field schemas ready to wire into Contentful, Sanity, or any headless CMS — no rebuild required.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="feature-card reveal reveal-delay-2" aria-labelledby="feature-6-title">
+            <span class="feature-number mono">06</span>
+            <div class="feature-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
+            <h4 id="feature-6-title">Accessibility Auditing</h4>
+            <p>Built-in WCAG compliance checks, contrast ratio validation, and semantic structure analysis integrated into every canvas — not an afterthought.</p>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================
+       HOW IT WORKS
+  ===================================================== -->
+  <section class="how-section" id="how" aria-labelledby="how-heading">
+    <div class="container">
+
+      <div class="section-header text-center" style="max-width:600px;margin:0 auto 80px;">
+        <div class="section-eyebrow mb-3">
+          <span class="tag tag-ghost">The process</span>
+        </div>
+        <h2 class="section-title reveal" id="how-heading">Three steps from<br>idea to <em>shipped</em></h2>
+      </div>
+
+      <div class="step-item reveal">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6 col-lg-5">
+            <p class="step-num">Step 01 — Describe</p>
+            <h3>Tell Lumio what you're building</h3>
+            <p>Type naturally. "A dark SaaS landing page for a developer tool with a hero, pricing, and FAQ." Lumio reads intent, context, and tone — not just keywords.</p>
+          </div>
+          <div class="col-md-6 col-lg-5 offset-lg-1">
+            <div class="step-visual" aria-hidden="true">
+              <div class="step-vis-inner">
+                <span class="hi">&gt; "</span>A minimal fintech<br>dashboard — data-dense,<br>dark, with real-time<br>chart components<span class="hi">"</span><span class="cursor-blink"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item reveal">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6 col-lg-5 order-md-2">
+            <p class="step-num">Step 02 — Generate</p>
+            <h3>Watch it come to life in seconds</h3>
+            <p>Lumio produces responsive layouts, selects type pairings, builds a coherent palette, and assembles your component library — all in real time on the canvas.</p>
+          </div>
+          <div class="col-md-6 col-lg-5 offset-lg-1 order-md-1">
+            <div class="step-visual" aria-hidden="true">
+              <div class="step-vis-inner">
+                <span class="hi">Generating...</span><br><br>
+                ░░░░░░░░░░░░ 100%<br><br>
+                Components: <span class="hi">42</span><br>
+                Variants: <span class="hi">128</span><br>
+                Screens: <span class="hi">8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-item reveal">
+        <div class="row align-items-center g-5">
+          <div class="col-md-6 col-lg-5">
+            <p class="step-num">Step 03 — Export &amp; ship</p>
+            <h3>Push to production, not Slack</h3>
+            <p>One-click export to Figma, React, or your CMS. Your developers get clean code, not specs they have to interpret. Ship cycles measured in hours, not weeks.</p>
+          </div>
+          <div class="col-md-6 col-lg-5 offset-lg-1">
+            <div class="step-visual" aria-hidden="true">
+              <div class="step-vis-inner">
+                <span class="hi">✓</span> figma.json exported<br>
+                <span class="hi">✓</span> react-components.zip<br>
+                <span class="hi">✓</span> styles.css (4.2kb)<br>
+                <span class="hi">✓</span> contentful-schema.json<br><br>
+                <span style="color:var(--text-3);">Ready to deploy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================
+       PRICING
+  ===================================================== -->
+  <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <span class="tag tag-ghost">Simple pricing</span>
+        <h2 class="section-title mt-3 reveal" id="pricing-heading">Invest in your craft,<br>not your <em>toolstack</em></h2>
+      </div>
+
+      <div class="pricing-toggle" role="group" aria-label="Billing cycle toggle">
+        <span class="toggle-label">Monthly</span>
+        <div class="toggle-switch" id="billingToggle" role="switch" aria-checked="false" tabindex="0" onclick="toggleBilling()" onkeydown="if(event.key==='Enter'||event.key===' ')toggleBilling()">
+          <div class="toggle-knob"></div>
+        </div>
+        <span class="toggle-label">Annual</span>
+        <span class="save-badge">Save 25%</span>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+
+        <!-- Free -->
+        <div class="col-md-6 col-lg-4">
+          <div class="pricing-card reveal" aria-labelledby="plan-free-name">
+            <p class="plan-name" id="plan-free-name">Starter</p>
+            <div class="plan-price"><sup>₹</sup><span class="price-val" data-monthly="0" data-annual="0">0</span></div>
+            <p class="plan-period">Forever free</p>
+            <p class="plan-desc">Perfect for solo creatives experimenting with AI-powered design.</p>
+            <ul class="plan-features" aria-label="Starter plan features">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>3 active projects</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>50 AI generations / month</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>PNG &amp; SVG export</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Community templates</li>
+              <li class="dim"><i class="bi bi-x" aria-hidden="true"></i>Collaboration</li>
+              <li class="dim"><i class="bi bi-x" aria-hidden="true"></i>CMS export</li>
+            </ul>
+            <button class="btn-plan btn-plan-ghost" aria-label="Get started with Starter plan">Get started</button>
+          </div>
+        </div>
+
+        <!-- Pro (featured) -->
+        <div class="col-md-6 col-lg-4">
+          <div class="pricing-card featured reveal reveal-delay-1" aria-labelledby="plan-pro-name">
+            <div class="popular-badge">Most popular</div>
+            <p class="plan-name" id="plan-pro-name">Pro</p>
+            <div class="plan-price"><sup>₹</sup><span class="price-val" data-monthly="29" data-annual="22">29</span></div>
+            <p class="plan-period">per seat / month</p>
+            <p class="plan-desc">For design professionals who need unlimited power and team collaboration.</p>
+            <ul class="plan-features" aria-label="Pro plan features">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Unlimited projects</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Unlimited AI generations</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>All export formats</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>5-seat collaboration</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>CMS schema export</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Priority support</li>
+            </ul>
+            <button class="btn-plan btn-plan-accent" aria-label="Start Pro plan trial">Start 14-day trial</button>
+          </div>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="col-md-6 col-lg-4">
+          <div class="pricing-card reveal reveal-delay-2" aria-labelledby="plan-ent-name">
+            <p class="plan-name" id="plan-ent-name">Enterprise</p>
+            <div class="plan-price" style="font-size:2.8rem;">Custom</div>
+            <p class="plan-period">volume pricing</p>
+            <p class="plan-desc">For larger teams needing SSO, audit logs, SLAs, and dedicated support.</p>
+            <ul class="plan-features" aria-label="Enterprise plan features">
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Everything in Pro</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Unlimited seats</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>SSO &amp; SCIM</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Audit logging</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Custom integrations</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i>Dedicated CSM</li>
+            </ul>
+            <button class="btn-plan btn-plan-ghost" aria-label="Contact sales for Enterprise plan">Talk to sales</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       TESTIMONIALS
+  ===================================================== -->
+  <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <span class="tag tag-ghost">Customer stories</span>
+        <h2 class="section-title mt-3 reveal" id="testimonials-heading">Designers who <em>switched</em><br>and never looked back</h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="testimonial-card reveal" aria-label="Testimonial from Aisha Mercer">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-text">"Lumio cut our design-to-dev handoff from two weeks to two days. The CMS export alone paid for a year of subscriptions."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">A</div>
+              <div>
+                <div class="author-name">Aisha Mercer</div>
+                <div class="author-role">Head of Design — Meridian</div>
+              </div>
+            </footer>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="testimonial-card reveal reveal-delay-1" aria-label="Testimonial from Theo Baum">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-text">"I was skeptical about AI design tools. Then I generated a full brand system in 4 minutes and presented it to a client the same afternoon."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">T</div>
+              <div>
+                <div class="author-name">Theo Baum</div>
+                <div class="author-role">Freelance Brand Designer</div>
+              </div>
+            </footer>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="testimonial-card reveal reveal-delay-2" aria-label="Testimonial from Priya Shen">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-text">"Our team of 14 uses Lumio daily. The collaboration features and accessibility auditing have become non-negotiable parts of our process."</blockquote>
+            <footer class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">P</div>
+              <div>
+                <div class="author-name">Priya Shen</div>
+                <div class="author-role">Design Director — Novalab</div>
+              </div>
+            </footer>
+          </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================
+       CTA
+  ===================================================== -->
+  <section class="cta-section" id="cta" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-inner">
+        <span class="tag" style="margin-bottom:24px;display:inline-flex;"><i class="bi bi-stars"></i> Free to start</span>
+        <h2 class="reveal" id="cta-heading">Your best design work<br>starts <em>today</em></h2>
+        <p class="reveal reveal-delay-1">No credit card. No sales call. Just open Lumio and start creating. Your first 50 AI generations are on us.</p>
+        <div class="cta-input-row reveal reveal-delay-2" role="search">
+          <label for="email-input" class="visually-hidden">Enter your email address</label>
+          <input type="email" id="email-input" class="cta-input" placeholder="your@email.com" autocomplete="email" />
+          <button class="btn-lumio" onclick="handleSignup()" aria-label="Start for free">
+            Start for free <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+        <p class="cta-terms">No credit card required · Cancel anytime · GDPR compliant</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ====================================================
+       FOOTER
+  ===================================================== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-lg-4">
+          <div class="footer-brand">
+            <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;" aria-hidden="true"></span>
+            Lumio
+          </div>
+          <p class="footer-tagline">The AI-native design platform for teams who care about craft.</p>
+          <div class="footer-socials" role="list" aria-label="Social media links">
+            <a href="#" class="social-btn" aria-label="Lumio on X / Twitter" role="listitem"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-btn" aria-label="Lumio on LinkedIn" role="listitem"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-btn" aria-label="Lumio on GitHub" role="listitem"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-btn" aria-label="Lumio on Dribbble" role="listitem"><i class="bi bi-dribbble"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5 class="footer-col-title">Product</h5>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#">Templates</a></li>
+            <li><a href="#">Changelog</a></li>
+            <li><a href="#">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5 class="footer-col-title">Resources</h5>
+          <ul class="footer-links">
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Status</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5 class="footer-col-title">Company</h5>
+          <ul class="footer-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2">
+          <h5 class="footer-col-title">Legal</h5>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Lumio Inc. All rights reserved.</p>
+        <p>Made with intention · Designed for craft</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================
+       BOOTSTRAP JS
+  ===================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ====================================================
+       CUSTOM JS
+  ===================================================== -->
+  <script>
+    /* ── Navbar scroll ─────────────────────────────────── */
+    const nav = document.querySelector('.lumio-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── Mobile menu ───────────────────────────────────── */
+    function openMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    // Close on ESC
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    /* ── Scroll reveal ─────────────────────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ── Pricing toggle ────────────────────────────────── */
+    let isAnnual = false;
+    function toggleBilling() {
+      isAnnual = !isAnnual;
+      const toggle = document.getElementById('billingToggle');
+      toggle.classList.toggle('active', isAnnual);
+      toggle.setAttribute('aria-checked', isAnnual);
+
+      document.querySelectorAll('.price-val').forEach(el => {
+        const val = isAnnual ? el.dataset.annual : el.dataset.monthly;
+        el.textContent = val;
+      });
+    }
+
+    /* ── CTA signup ────────────────────────────────────── */
+    function handleSignup() {
+      const input = document.getElementById('email-input');
+      const email = input.value.trim();
+      if (!email || !email.includes('@')) {
+        input.style.borderRight = '2px solid #ff6b6b';
+        input.focus();
+        return;
+      }
+      input.style.borderRight = '';
+      // Simulate success
+      const row = input.closest('.cta-input-row');
+      row.innerHTML = `<p style="padding:14px 20px;color:var(--accent);font-family:var(--font-mono);font-size:0.85rem;width:100%;text-align:center;">✓ You're on the list — check your inbox!</p>`;
+    }
+    document.getElementById('email-input')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleSignup();
+    });
+  </script>
+
+</body>
+</html>
